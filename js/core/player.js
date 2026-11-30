@@ -1,4 +1,4 @@
-import { PLAYER } from '../config.js?v=1.6.1';
+import { PLAYER } from '../config.js?v=1.7.0';
 
 /**
  * 人物移动与四方向动画状态。

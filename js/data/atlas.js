@@ -9,4 +9,5 @@ export const ATLAS_BADGES = [
   { id: 'gugong', name: '故宫', seal: '宫', hint: '宫城核心' },
   { id: 'zhonggulou', name: '钟鼓楼', seal: '鼓', hint: '报时中心' },
   { id: 'xiannongtan', name: '先农坛', seal: '农', hint: '祭农之所' },
+  { id: 'jianlou', name: '箭楼', seal: '箭', hint: '城门前哨' },
 ];

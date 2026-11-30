@@ -2624,3 +2624,6 @@ html.reduce-motion *::after {
 }
 
 body.game-open { overflow: hidden; }
+/* 一个点位多个小游戏时的间距 */
+.game-entry + .game-entry { margin-top: 9px; }
+.game-entry + .game-entry .game-entry-kicker { color: rgba(111, 122, 115, 0.9); }

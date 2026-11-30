@@ -17,11 +17,18 @@ export const POIS = [
     hitbox: { x: 340, y: 1386, width: 330, height: 132 },
     aura: { x: 512, y: 1502, rx: 150, ry: 26 },
     bubble: { x: 512, y: 1374 },
-    minigame: {
-      href: './games/yongdingmen/index.html',
-      label: '走进《永定门修复记》',
-      desc: '左右拖动，接住城砖，点亮城门',
-    },
+    minigames: [
+      {
+        href: './games/yongdingmen/index.html',
+        label: '走进《永定门修复记》',
+        desc: '左右拖动，接住城砖，点亮城门',
+      },
+      {
+        href: './scenes/yongdingmen-3d.html',
+        label: '走进 3D 永定门',
+        desc: '自由走动，看看复建后的城楼',
+      },
+    ],
     tags: ['南端起点', '外城最大城门', '2004 年复建'],
     lead:
       '永定门是北京中轴线的南端起点，寓意“永远安定”。始建于明嘉靖三十二年（1553 年），是老北京外城七门中规模最大的城门。',
@@ -100,14 +107,21 @@ export const POIS = [
     accent: '#b34834',
     cover: './assets/covers/zhengyangmen.jpg',
     coverPosition: 'center 52%',
-    hitbox: { x: 380, y: 1140, width: 280, height: 196 },
-    aura: { x: 512, y: 1330, rx: 135, ry: 24 },
-    bubble: { x: 512, y: 1128 },
-    minigame: {
-      href: './yanmen/',
-      label: '走进《验门》',
-      desc: '十二位来客走到门前，你决定谁走哪个门',
-    },
+    hitbox: { x: 400, y: 1120, width: 225, height: 132 },
+    aura: { x: 512, y: 1256, rx: 118, ry: 20 },
+    bubble: { x: 512, y: 1108 },
+    minigames: [
+      {
+        href: './yanmen/',
+        label: '走进《验门》',
+        desc: '十二位来客走到门前，你决定谁走哪个门',
+      },
+      {
+        href: './scenes/zhengyangmen-tower.html',
+        label: '走进 3D 正阳门城楼',
+        desc: '走近城台，看看九间五进的城楼',
+      },
+    ],
     tags: ['京师正门', '俗称前门', '城楼与箭楼'],
     lead:
       '正阳门是北京内城的正南门，俗称“前门”，位于天安门广场南侧，是北京旧城的重要标志。',
@@ -255,6 +269,52 @@ export const POIS = [
       correct: '答对了。“一亩三分地”就出自先农坛皇帝亲耕的那块耤田。',
       wrong: '再想想：皇帝亲耕的那块田，面积正好一亩三分。',
       badgeLabel: '先农坛徽章',
+    },
+  },
+  {
+    id: 'jianlou',
+    order: 7,
+    no: '07',
+    seal: '箭',
+    name: '正阳门箭楼',
+    en: 'Arrow Tower of Zhengyangmen',
+    kicker: '北京中轴线 · 京师正门',
+    accent: '#8a4a22',
+    cover: './assets/covers/zhengyangmen.jpg',
+    coverPosition: 'center 72%',
+    hitbox: { x: 432, y: 1258, width: 180, height: 124 },
+    aura: { x: 512, y: 1392, rx: 100, ry: 18 },
+    bubble: { x: 512, y: 1246 },
+    minigames: [
+      {
+        href: './scenes/zhengyangmen-arrow.html',
+        label: '走进 3D 箭楼',
+        desc: '数一数，城台上开了几排箭窗',
+      },
+    ],
+    tags: ['四层箭窗', '古代防御', '与城楼南北分立'],
+    lead:
+      '正阳门箭楼在城楼之南，是城门的前哨。砖砌城台高耸，四层箭窗环列，东南西三面共九十四孔——战时是射孔，平时是这座城门最具辨识度的面孔。',
+    body:
+      '箭楼与城楼由瓮城墙连为一体，后被道路分为两座。1900 年八国联军焚毁城楼箭楼，1902 至 1906 年重修；因参照崇文、宣武样式，重修后的箭窗数量与原制略有出入。1915 年拆除瓮城，箭楼东西两侧各开出两个门洞，形成今日车站广场的格局。',
+    detail: {
+      type: 'timeline',
+      title: '箭楼小史',
+      items: [
+        { year: '1439', label: '正统四年增建箭楼、瓮城、闸楼' },
+        { year: '1900', label: '庚子年毁于兵火' },
+        { year: '1906', label: '重修竣工' },
+        { year: '今天', label: '与城楼一同构成中轴线上的正门格局' },
+      ],
+    },
+    quiz: {
+      question: '箭楼城台上的多排小窗，是做什么用的？',
+      options: ['射箭御敌的箭窗', '通风采光的窗洞', '悬挂灯笼的挂钩'],
+      answer: 0,
+      hint: '名字里就写着用途。',
+      correct: '答对了。那是箭窗，东南西三面共九十四孔。',
+      wrong: '再想想：它叫“箭楼”，墙上的小窗自然与射箭有关。',
+      badgeLabel: '箭楼徽章',
     },
   },
 ];

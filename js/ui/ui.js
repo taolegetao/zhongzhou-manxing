@@ -1,5 +1,5 @@
-import { ATLAS_BADGES } from '../data/atlas.js?v=1.6.1';
-import { formatSavedAt } from '../core/progress.js?v=1.6.1';
+import { ATLAS_BADGES } from '../data/atlas.js?v=1.7.0';
+import { formatSavedAt } from '../core/progress.js?v=1.7.0';
 
 /**
  * 页面 UI：开始页、HUD、气泡、散页卡、答题、图鉴、设置、Toast。
@@ -442,32 +442,37 @@ export class UI {
     const box = this.el.sheetGame;
     if (!box) return;
     box.replaceChildren();
-    const game = poi.minigame;
-    if (!game) {
+    // 一个点位可以有多个小游戏：minigames 数组优先，兼容旧的单个 minigame
+    const games = Array.isArray(poi.minigames)
+      ? poi.minigames
+      : (poi.minigame ? [poi.minigame] : []);
+    if (games.length === 0) {
       box.hidden = true;
       return;
     }
     box.hidden = false;
 
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'game-entry';
+    games.forEach((game, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'game-entry';
 
-    const k = document.createElement('span');
-    k.className = 'game-entry-kicker';
-    k.textContent = '可以玩';
+      const k = document.createElement('span');
+      k.className = 'game-entry-kicker';
+      k.textContent = i === 0 ? '可以玩' : '也可以玩';
 
-    const t = document.createElement('span');
-    t.className = 'game-entry-title';
-    t.textContent = game.label;
+      const t = document.createElement('span');
+      t.className = 'game-entry-title';
+      t.textContent = game.label;
 
-    const d = document.createElement('span');
-    d.className = 'game-entry-desc';
-    d.textContent = game.desc || '';
+      const d = document.createElement('span');
+      d.className = 'game-entry-desc';
+      d.textContent = game.desc || '';
 
-    btn.append(k, t, d);
-    btn.addEventListener('click', () => this.openGame(game));
-    box.append(btn);
+      btn.append(k, t, d);
+      btn.addEventListener('click', () => this.openGame(game));
+      box.append(btn);
+    });
   }
 
   openGame(game) {

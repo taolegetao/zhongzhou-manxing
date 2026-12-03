@@ -42,9 +42,11 @@ export class SceneRenderer {
    *   nearestPoi: object|null,
    *   time: number,
    *   showHints: boolean,
+   *   collisionWorld?: import('../core/collision.js').CollisionWorld,
+   *   debugCollision?: boolean,
    * }} frame
    */
-  render({ camera, player, nearPois, nearestPoi, time, showHints }) {
+  render({ camera, player, nearPois, nearestPoi, time, showHints, collisionWorld, debugCollision = false }) {
     const ctx = this.ctx;
     const { width, height, dpr } = this;
 
@@ -66,6 +68,10 @@ export class SceneRenderer {
       this.drawGroundAura(poi, camera, time);
     }
 
+    if (debugCollision && collisionWorld) {
+      this.drawCollisionDebug(collisionWorld, camera);
+    }
+
     // 以 y 值排序的实体层。现在只有人物，但接口已为 NPC / 前景遮挡留好。
     const entities = [
       {
@@ -83,6 +89,36 @@ export class SceneRenderer {
     if (showHints && nearestPoi) {
       this.drawFocusCorners(nearestPoi, camera);
     }
+  }
+
+  drawCollisionDebug(collisionWorld, camera) {
+    const ctx = this.ctx;
+    const visible = camera.getVisibleRect();
+
+    ctx.save();
+    ctx.lineWidth = 1.4 / camera.scale;
+    ctx.font = `${9 / camera.scale}px sans-serif`;
+    ctx.textBaseline = 'bottom';
+
+    for (const box of collisionWorld.boxes) {
+      if (
+        box.x + box.width < visible.left ||
+        box.x > visible.right ||
+        box.y + box.height < visible.top ||
+        box.y > visible.bottom
+      ) {
+        continue;
+      }
+
+      ctx.fillStyle = 'rgba(200, 46, 38, 0.12)';
+      ctx.strokeStyle = 'rgba(180, 36, 30, 0.9)';
+      ctx.fillRect(box.x, box.y, box.width, box.height);
+      ctx.strokeRect(box.x, box.y, box.width, box.height);
+      ctx.fillStyle = 'rgba(150, 25, 20, 0.95)';
+      ctx.fillText(box.name, box.x + 3 / camera.scale, box.y - 2 / camera.scale);
+    }
+
+    ctx.restore();
   }
 
   drawGroundAura(poi, camera, time) {
@@ -143,9 +179,7 @@ export class SceneRenderer {
     const drawY = player.y - size + 5 + bob;
 
     ctx.save();
-    // 水彩角色不是像素画，这里要开平滑，否则缩小时边缘会碎。
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
+    ctx.imageSmoothingEnabled = false;
     ctx.drawImage(
       this.heroImage,
       sourceX,

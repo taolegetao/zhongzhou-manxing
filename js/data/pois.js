@@ -67,11 +67,18 @@ export const POIS = [
     hitbox: { x: 690, y: 1175, width: 160, height: 180 },
     aura: { x: 770, y: 1377, rx: 110, ry: 22 },
     bubble: { x: 770, y: 1163 },
-    minigame: {
-      href: './games/echo.html',
-      label: '走进《回音壁》', title: '回音壁小游戏', cta: '开始挑战', art: 'puzzle',
-      desc: '在回音抵达的一瞬，接住它',
-    },
+    minigames: [
+      {
+        href: './games/echo.html',
+        label: '走进《回音壁》', title: '回音壁小游戏', cta: '开始挑战', art: 'puzzle',
+        desc: '在回音抵达的一瞬，接住它',
+      },
+      {
+        href: './scenes/tiantan-3d.html',
+        label: '走进 3D 天坛', title: '3D 建筑探索', cta: '进入探索', art: '3d',
+        desc: '环绕圜丘，看看祭天的三层圆台',
+      },
+    ],
     tags: ['世界文化遗产', '明永乐始建', '祭天祈谷'],
     lead:
       '天坛位于北京中轴线东侧，是明清两代皇帝祭天、祈谷的场所，始建于明永乐十八年（1420 年），初名“天地坛”。',
@@ -241,11 +248,18 @@ export const POIS = [
     hitbox: { x: 150, y: 1314, width: 204, height: 95 },
     aura: { x: 252, y: 1430, rx: 100, ry: 20 },
     bubble: { x: 252, y: 1300 },
-    minigame: {
-      href: './liu/',
-      label: '走进《藻井旋锁》', title: '藻井旋锁', cta: '开始挑战', art: 'puzzle',
-      desc: '六层榫卯，拨对六个数才开',
-    },
+    minigames: [
+      {
+        href: './liu/',
+        label: '走进《藻井旋锁》', title: '藻井旋锁', cta: '开始挑战', art: 'puzzle',
+        desc: '六层榫卯，拨对六个数才开',
+      },
+      {
+        href: './scenes/xiannongtan-3d.html',
+        label: '走进 3D 先农坛', title: '3D 建筑探索', cta: '进入探索', art: '3d',
+        desc: '走近观耕台，看看皇帝亲耕的地方',
+      },
+    ],
     tags: ['与天坛东西对称', '明永乐始建', '皇帝亲耕'],
     lead:
       '先农坛位于中轴线西侧，与东侧的天坛对称相望，是明清两代皇帝祭祀先农神、举行亲耕典礼的地方。始建于明永乐十八年（1420），初名山川坛。',

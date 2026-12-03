@@ -3,6 +3,27 @@
 本项目使用语义化版本：`vMAJOR.MINOR.PATCH`。  
 每次发布在 GitHub 上打 tag / Release，GitHub Pages 会随 `main` 分支自动更新。
 
+## v2.2.0 — 2026-12-03
+
+**接入两个独立 3D 探索页。**
+
+- 新增 `scenes/tiantan-3d.html`（轴迹·天坛｜独立 3D 探索）与
+  `scenes/xiannongtan-3d.html`（轴迹·先农坛｜独立 3D 探索）。两页都是单文件自包含，
+  无外链、无 CDN 依赖，离线可跑。
+- 天坛、先农坛从「单小游戏」升级为「双小游戏」：
+  天坛 = 回音壁 + 3D 天坛；先农坛 = 藻井旋锁 + 3D 先农坛。
+- 两张卡片沿用新版式，`art: '3d'` 自动配 3D 图标。
+
+## v2.1.2 — 2026-12-03
+
+**版本守卫：发版后旧页面自动更新。**
+
+- GitHub Pages 对 HTML 下发 `Cache-Control: max-age=600`，改 `?v=` 只能绕过 CSS/JS，
+  绕不过 index.html 本身，用户常看到旧版。
+- 页面加载时用 `no-store` 取 `package.json`，与 `<html data-version>` 对比，
+  不一致就带新版本号 `location.replace` 重载；已带目标版本号则不再重载（防死循环）。
+- `scripts/bump.mjs` 同步改写 `data-version`，避免守卫和版本号脱节。
+
 ## v2.1.1 — 2026-12-03
 
 **资料卡去掉顶部建筑主图。**

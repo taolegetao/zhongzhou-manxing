@@ -108,4 +108,16 @@ if (pkg.version !== version) {
   console.log(`  package.json  version ${version}`);
 }
 
+// index.html 的 data-version 必须跟 package.json 同步：页面的版本守卫靠它和
+// package.json 对比来决定是否自动刷新，落后就会陷入反复重载。
+const indexPath = join(ROOT, 'index.html');
+if (existsSync(indexPath)) {
+  const html = readFileSync(indexPath, 'utf8');
+  const nextHtml = html.replace(/data-version="[^"]*"/, `data-version="${version}"`);
+  if (nextHtml !== html) {
+    writeFileSync(indexPath, nextHtml);
+    console.log(`  index.html  data-version → ${version}`);
+  }
+}
+
 console.log(`\n✓ 改写完成：${changedFiles} 个文件 / ${changedHits} 处，统一为 ${version}`);

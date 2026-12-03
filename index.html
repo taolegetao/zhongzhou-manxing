@@ -1,6 +1,6 @@
 <!doctype html>
 
-<html lang="zh-CN" data-version="2.1.2">
+<html lang="zh-CN" data-version="2.2.0">
 
 <head>
 
@@ -22,7 +22,7 @@
 
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 
-  <link rel="stylesheet" href="./css/style.css?v=2.1.2">
+  <link rel="stylesheet" href="./css/style.css?v=2.2.0">
 
 </head>
 
@@ -501,18 +501,19 @@
       fetch('./package.json?t=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.json(); })
         .then(function (pkg) {
-          if (pkg && pkg.version && pkg.version !== current) {
-            var url = new URL(location.href);
-            url.searchParams.set('v', pkg.version);
-            location.replace(url.toString());
-          }
+          if (!pkg || !pkg.version || pkg.version === current) return;
+          var url = new URL(location.href);
+          // 已经带着目标版本号还进不来，就说明是缓存或部署没完成，别再刷了（防死循环）
+          if (url.searchParams.get('v') === pkg.version) return;
+          url.searchParams.set('v', pkg.version);
+          location.replace(url.toString());
         })
         .catch(function () {});
     })();
 
   </script>
 
-  <script type="module" src="./js/main.js?v=2.1.2"></script>
+  <script type="module" src="./js/main.js?v=2.2.0"></script>
 
   <div id="gameLayer" class="game-layer" hidden>
 

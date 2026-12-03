@@ -1,5 +1,5 @@
-import { ATLAS_BADGES } from '../data/atlas.js?v=2.0.0';
-import { formatSavedAt } from '../core/progress.js?v=2.0.0';
+import { ATLAS_BADGES } from '../data/atlas.js?v=2.1.0';
+import { formatSavedAt } from '../core/progress.js?v=2.1.0';
 
 /**
  * 页面 UI：开始页、HUD、气泡、散页卡、答题、图鉴、设置、Toast。
@@ -56,12 +56,13 @@ export class UI {
       sheetClose: byId('sheetClose'),
       sheetDone: byId('sheetDone'),
       sheetDoneLabel: byId('sheetDone').querySelector('span'),
-      sheetCover: byId('sheetCover'),
       sheetNo: byId('sheetNo'),
+      sheetHero: byId('sheetHero'),
+      sheetBigTitle: byId('sheetBigTitle'),
+      introTitle: byId('introTitle'),
+      detailTitle: byId('detailTitle'),
       sheetKicker: byId('sheetKicker'),
       sheetTitle: byId('sheetTitle'),
-      sheetEn: byId('sheetEn'),
-      sheetStamp: byId('sheetStamp'),
       sheetIntro: byId('sheetIntro'),
       sheetTags: byId('sheetTags'),
       sheetDetail: byId('sheetDetail'),
@@ -295,12 +296,22 @@ export class UI {
     el.sheetNo.textContent = `${poi.no} / ${String(this.totalBadges).padStart(2, '0')}`;
     el.sheetKicker.textContent = poi.kicker;
     el.sheetTitle.textContent = poi.name;
-    el.sheetEn.textContent = poi.en;
+    el.sheetBigTitle.textContent = poi.name;
+    el.introTitle.textContent = `认识${poi.name}`;
+    el.detailTitle.textContent = poi.detail?.title ?? '小史';
+    if (el.sheetEn) el.sheetEn.textContent = poi.en;
     el.sheetIntro.textContent = poi.lead;
     el.sheetBody.textContent = poi.body;
-    el.sheetStamp.textContent = poi.seal;
-    el.sheetCover.style.backgroundImage = `url("${poi.cover}")`;
-    el.sheetCover.style.backgroundPosition = poi.coverPosition || 'center';
+    if (el.sheetStamp) el.sheetStamp.textContent = poi.seal;
+    // 新版主图用底图抠出的建筑图；没有时退回封面照
+    if (el.sheetHero) {
+      el.sheetHero.src = poi.hero ?? `./assets/ui/heroes/${poi.id}.png`;
+      el.sheetHero.onerror = () => {
+        el.sheetHero.onerror = null;
+        el.sheetHero.src = poi.cover;
+      };
+      el.sheetHero.alt = poi.name;
+    }
     el.sheetBody.scrollTop = 0;
 
     el.sheetTags.replaceChildren();
@@ -332,15 +343,11 @@ export class UI {
     const { sheetDetail } = this.el;
     sheetDetail.replaceChildren();
     if (!detail) return;
-
-    const title = document.createElement('p');
-    title.className = 'detail-title';
-    title.textContent = detail.title;
-    sheetDetail.append(title);
+    // 标题由区块表头（#detailTitle）承担，这里不再重复
 
     if (detail.type === 'timeline') {
       const timeline = document.createElement('div');
-      timeline.className = 'timeline';
+      timeline.className = 'timeline timeline-v2';
       for (const item of detail.items) {
         const node = document.createElement('div');
         node.className = 'timeline-item';
@@ -448,32 +455,38 @@ export class UI {
     const games = Array.isArray(poi.minigames)
       ? poi.minigames
       : (poi.minigame ? [poi.minigame] : []);
+    const section = document.getElementById('gamesSection');
     if (games.length === 0) {
-      box.hidden = true;
+      if (section) section.hidden = true;
       return;
     }
-    box.hidden = false;
+    if (section) section.hidden = false;
 
-    games.forEach((game, i) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'game-entry';
+    games.forEach((game) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'game-card';
 
-      const k = document.createElement('span');
-      k.className = 'game-entry-kicker';
-      k.textContent = i === 0 ? '可以玩' : '也可以玩';
+      const art = document.createElement('img');
+      art.className = 'game-card-art';
+      art.alt = '';
+      art.src = `./assets/ui/icon-${game.art ?? 'puzzle'}.png`;
 
-      const t = document.createElement('span');
-      t.className = 'game-entry-title';
-      t.textContent = game.label;
+      const title = document.createElement('span');
+      title.className = 'game-card-title';
+      title.textContent = game.title ?? game.label;
 
-      const d = document.createElement('span');
-      d.className = 'game-entry-desc';
-      d.textContent = game.desc || '';
+      const desc = document.createElement('span');
+      desc.className = 'game-card-desc';
+      desc.textContent = game.desc ?? '';
 
-      btn.append(k, t, d);
-      btn.addEventListener('click', () => this.openGame(game));
-      box.append(btn);
+      const cta = document.createElement('span');
+      cta.className = 'game-card-cta';
+      cta.textContent = game.cta ?? '进入';
+
+      card.append(art, title, desc, cta);
+      card.addEventListener('click', () => this.openGame(game));
+      box.append(card);
     });
   }
 

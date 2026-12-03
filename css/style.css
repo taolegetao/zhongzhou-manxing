@@ -2613,3 +2613,296 @@ body.game-open { overflow: hidden; }
 /* 一个点位多个小游戏时的间距 */
 .game-entry + .game-entry { margin-top: 9px; }
 .game-entry + .game-entry .game-entry-kicker { color: rgba(111, 122, 115, 0.9); }
+
+
+/* ==================== POI 资料卡 · v2 ==================== */
+.poi-sheet.poi-sheet--v2 {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  background: #f7efe0;
+  color: #4a2318;
+}
+
+.sheet-head {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px 8px;
+}
+
+.sheet-no {
+  flex: 0 0 auto;
+  color: #8c2f22;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.sheet-head-title {
+  flex: 1 1 auto;
+  margin: 0;
+  color: #7c1f14;
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-indent: 0.14em;
+}
+
+.sheet-close {
+  position: static;
+  flex: 0 0 auto;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #7c1f14;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sheet-scroll {
+  flex: 1 1 auto;
+  padding: 0 18px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sheet-hero {
+  display: grid;
+  place-items: center;
+  padding: 2px 0 8px;
+}
+
+.sheet-hero-img {
+  width: min(72%, 300px);
+  height: auto;
+  filter: drop-shadow(0 12px 16px rgba(96, 58, 34, 0.18));
+}
+
+.sheet-title-block {
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.sheet-big-title {
+  margin: 0 0 6px;
+  color: #8f2a1c;
+  font-family: var(--serif);
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-indent: 0.12em;
+}
+
+.sheet-kicker {
+  margin: 0;
+  color: #a9774f;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+}
+
+.sheet-section {
+  margin: 0 0 20px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  color: #6b2418;
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.section-icon {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 10px 12px;
+  border: 0;
+  border-radius: 16px;
+  background: #f4e3c5;
+  box-shadow: 0 2px 0 rgba(140, 90, 50, 0.08);
+  color: inherit;
+  cursor: pointer;
+  text-align: center;
+}
+
+.game-card-art {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  margin-bottom: 2px;
+}
+
+.game-card-title {
+  color: #5e2015;
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.game-card-desc {
+  min-height: 30px;
+  color: #8a6449;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.game-card-cta {
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px 0;
+  border-radius: 8px;
+  background: #9c3a2b;
+  color: #fff4e6;
+  font-size: 13.5px;
+  letter-spacing: 0.08em;
+  text-indent: 0.08em;
+}
+
+.game-card:active .game-card-cta {
+  background: #86301f;
+}
+
+.sheet-lead {
+  margin: 0 0 10px;
+  color: #4b2a1e;
+  font-size: 14.5px;
+  line-height: 1.85;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.poi-sheet--v2 .tag {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #f0dcb8;
+  color: #8a5a2b;
+  font-size: 12px;
+}
+
+.sheet-copy {
+  margin: 0;
+  color: #7b5740;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.timeline.timeline-v2 {
+  display: flex;
+  padding: 16px 6px;
+  border-radius: 16px;
+  background: #f4e3c5;
+}
+
+.timeline-v2 .timeline-item {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.timeline-v2 .timeline-item + .timeline-item::before {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 0;
+  width: 1px;
+  background: rgba(160, 110, 70, 0.25);
+  content: "";
+}
+
+.timeline-v2 strong {
+  color: #8f2a1c;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.timeline-v2 span {
+  color: #6d4630;
+  font-size: 12.5px;
+  text-align: center;
+}
+
+.poi-sheet--v2 .quiz-block {
+  margin: 0 0 18px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #f4e3c5;
+}
+
+.poi-sheet--v2 .source-note {
+  margin: 4px 0 0;
+  color: #a98b6f;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.poi-sheet--v2 .sheet-footer {
+  flex: 0 0 auto;
+  padding: 10px 18px calc(14px + var(--safe-bottom));
+  background: #f7efe0;
+}
+
+.poi-sheet--v2 .sheet-footer .primary-btn {
+  width: 100%;
+  padding: 15px 0;
+  border: 0;
+  border-radius: 12px;
+  background: #9c3a2b;
+  color: #fff4e6;
+  font-family: var(--serif);
+  font-size: 19px;
+  letter-spacing: 0.14em;
+  text-indent: 0.14em;
+  cursor: pointer;
+}
+
+/* v2：去掉老版 detail 卡片外壳，避免卡片套卡片 */
+.poi-sheet--v2 .sheet-detail {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.poi-sheet--v2 .timeline-v2 .timeline-item {
+  padding-left: 0;
+  border-left: 0;
+}

@@ -22,7 +22,7 @@
 
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 
-  <link rel="stylesheet" href="./css/style.css?v=2.0.0">
+  <link rel="stylesheet" href="./css/style.css?v=2.1.0">
 
 </head>
 
@@ -234,49 +234,73 @@
 
       <div class="sheet-backdrop" data-close-sheet></div>
 
-      <article id="poiSheet" class="poi-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+            <article id="poiSheet" class="poi-sheet poi-sheet--v2" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
 
-        <div class="sheet-grabber" aria-hidden="true"></div>
+        <header class="sheet-head">
 
-        <button id="sheetClose" class="sheet-close" type="button" aria-label="关闭介绍">×</button>
+          <span id="sheetNo" class="sheet-no">01 / 07</span>
 
+          <h2 id="sheetTitle" class="sheet-head-title">永定门</h2>
 
+          <button id="sheetClose" class="sheet-close" type="button" aria-label="关闭介绍">×</button>
 
-        <div id="sheetCover" class="sheet-cover">
+        </header>
 
-          <div class="cover-top-shade" aria-hidden="true"></div>
+        <div class="sheet-scroll">
 
-          <div class="cover-bottom-shade" aria-hidden="true"></div>
+          <div class="sheet-hero">
 
-          <span id="sheetNo" class="cover-no">01 / 06</span>
-
-          <div class="cover-caption">
-
-            <span id="sheetKicker">北京中轴线 · 南端起点</span>
-
-            <h2 id="sheetTitle">永定门</h2>
-
-            <p id="sheetEn">Yongdingmen Gate</p>
+            <img id="sheetHero" class="sheet-hero-img" src="./assets/ui/heroes/yongdingmen.png" alt="">
 
           </div>
 
-          <div id="sheetStamp" class="cover-stamp" aria-hidden="true">永</div>
+          <div class="sheet-title-block">
 
-        </div>
+            <h3 id="sheetBigTitle" class="sheet-big-title">永定门</h3>
 
+            <p id="sheetKicker" class="sheet-kicker">北京中轴线 · 南端起点</p>
 
+          </div>
 
-        <div class="sheet-body">
+          <section class="sheet-section" id="gamesSection">
 
-          <p id="sheetIntro" class="sheet-lead"></p>
+            <h4 class="section-title">探索体验</h4>
 
-          <div id="sheetTags" class="tag-row"></div>
+            <div id="sheetGame" class="game-grid"></div>
 
-          <div id="sheetDetail" class="sheet-detail"></div>
+          </section>
 
-          <div id="sheetGame" class="sheet-game" hidden></div>
+          <section class="sheet-section">
 
+            <h4 class="section-title">
 
+              <img class="section-icon" src="./assets/ui/icon-book.png" alt="">
+
+              <span id="introTitle">认识永定门</span>
+
+            </h4>
+
+            <p id="sheetIntro" class="sheet-lead"></p>
+
+            <div id="sheetTags" class="tag-row"></div>
+
+            <p id="sheetBody" class="sheet-copy"></p>
+
+          </section>
+
+          <section class="sheet-section" id="detailSection">
+
+            <h4 class="section-title">
+
+              <img class="section-icon" src="./assets/ui/icon-calendar.png" alt="">
+
+              <span id="detailTitle">城门年表</span>
+
+            </h4>
+
+            <div id="sheetDetail" class="sheet-detail"></div>
+
+          </section>
 
           <section id="quizBlock" class="quiz-block">
 
@@ -310,27 +334,21 @@
 
           </section>
 
-
-
-          <p id="sheetBody" class="sheet-copy"></p>
-
           <p class="source-note">内容据课程素材、北京市人民政府与国家文物局公开资料整理 · 仅用于课程演示</p>
 
         </div>
 
-
-
-        <div class="sheet-footer">
+        <footer class="sheet-footer">
 
           <button id="sheetDone" class="primary-btn" type="button">
 
-            <span>继续漫游</span>
+            <span id="sheetDoneLabel">继续漫游</span>
 
             <span aria-hidden="true">→</span>
 
           </button>
 
-        </div>
+        </footer>
 
       </article>
 
@@ -480,7 +498,7 @@
 
 
 
-  <script type="module" src="./js/main.js?v=2.0.0"></script>
+  <script type="module" src="./js/main.js?v=2.1.0"></script>
 
   <div id="gameLayer" class="game-layer" hidden>
 

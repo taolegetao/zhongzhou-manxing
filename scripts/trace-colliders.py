@@ -40,11 +40,11 @@ BUILDINGS = [
     ("jiniantang", "毛主席纪念堂", 395, 1020, 245, 95, None),
     ("tiananmen", "天安门", 325, 655, 365, 120, None),
     ("guobo", "国家博物馆", 680, 975, 230, 115, None),
-    ("zhengyangmen", "正阳门城楼", 400, 1100, 210, 85, None),
-    ("jianlou", "正阳门箭楼", 415, 1195, 185, 115, None),
+    ("zhengyangmen", "正阳门城楼", 400, 1147, 237, 107, None),
+    ("jianlou", "正阳门箭楼", 414, 1260, 209, 118, None),
     ("tiantan", "天坛", 690, 1175, 160, 180, None),
-    ("xiannongtan", "先农坛", 150, 1290, 185, 95, None),
-    ("yongdingmen", "永定门", 365, 1320, 280, 130, None),
+    ("xiannongtan", "先农坛", 150, 1314, 204, 95, None),
+    ("yongdingmen", "永定门", 366, 1388, 306, 88, None),
 ]
 
 PAD = 3

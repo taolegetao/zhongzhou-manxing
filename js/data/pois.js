@@ -24,7 +24,7 @@ export const POIS = [
         desc: '左右拖动，接住城砖，点亮城门',
       },
       {
-        href: './scenes/yongdingmen-3d.html',
+        href: './scenes/yongdingmen-3d.html', artSrc: './assets/ui/icons3d/yongdingmen.png',
         label: '走进 3D 永定门', title: '3D 建筑探索', cta: '进入探索', art: '3d',
         desc: '自由走动，看看复建后的城楼',
       },
@@ -74,7 +74,7 @@ export const POIS = [
         desc: '在回音抵达的一瞬，接住它',
       },
       {
-        href: './scenes/tiantan-3d.html',
+        href: './scenes/tiantan-3d.html', artSrc: './assets/ui/icons3d/tiantan.png',
         label: '走进 3D 天坛', title: '3D 建筑探索', cta: '进入探索', art: '3d',
         desc: '环绕圜丘，看看祭天的三层圆台',
       },
@@ -124,7 +124,7 @@ export const POIS = [
         desc: '十二位来客走到门前，你决定谁走哪个门',
       },
       {
-        href: './scenes/zhengyangmen-tower.html',
+        href: './scenes/zhengyangmen-tower.html', artSrc: './assets/ui/icons3d/zhengyangmen.png',
         label: '走进 3D 正阳门城楼', title: '3D 建筑探索', cta: '进入探索', art: '3d',
         desc: '走近城台，看看九间五进的城楼',
       },
@@ -255,7 +255,7 @@ export const POIS = [
         desc: '六层榫卯，拨对六个数才开',
       },
       {
-        href: './scenes/xiannongtan-3d.html',
+        href: './scenes/xiannongtan-3d.html', artSrc: './assets/ui/icons3d/xiannongtan.png',
         label: '走进 3D 先农坛', title: '3D 建筑探索', cta: '进入探索', art: '3d',
         desc: '走近观耕台，看看皇帝亲耕的地方',
       },
@@ -301,7 +301,7 @@ export const POIS = [
     bubble: { x: 518, y: 1246 },
     minigames: [
       {
-        href: './scenes/zhengyangmen-arrow.html',
+        href: './scenes/zhengyangmen-arrow.html', artSrc: './assets/ui/icons3d/jianlou.png',
         label: '走进 3D 箭楼', title: '3D 建筑探索', cta: '进入探索', art: '3d',
         desc: '数一数，城台上开了几排箭窗',
       },

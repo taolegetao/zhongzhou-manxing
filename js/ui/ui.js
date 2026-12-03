@@ -1,5 +1,5 @@
-import { ATLAS_BADGES } from '../data/atlas.js?v=2.2.1';
-import { formatSavedAt } from '../core/progress.js?v=2.2.1';
+import { ATLAS_BADGES } from '../data/atlas.js?v=2.3.0';
+import { formatSavedAt } from '../core/progress.js?v=2.3.0';
 
 /**
  * 页面 UI：开始页、HUD、气泡、散页卡、答题、图鉴、设置、Toast。
@@ -460,7 +460,7 @@ export class UI {
       const art = document.createElement('img');
       art.className = 'game-card-art';
       art.alt = '';
-      art.src = `./assets/ui/icon-${game.art ?? 'puzzle'}.png`;
+      art.src = game.artSrc ?? `./assets/ui/icon-${game.art ?? 'puzzle'}.png`;
 
       const title = document.createElement('span');
       title.className = 'game-card-title';

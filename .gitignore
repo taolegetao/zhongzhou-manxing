@@ -20,3 +20,8 @@ qa-tools/
 # Local test harnesses / 临时裁图
 _test/
 _crop/
+
+# 源素材与字节码（不进发布）
+assets/source/
+__pycache__/
+*.pyc

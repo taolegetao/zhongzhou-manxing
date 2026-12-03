@@ -1,5 +1,5 @@
-import { ATLAS_BADGES } from '../data/atlas.js?v=1.7.0';
-import { formatSavedAt } from '../core/progress.js?v=1.7.0';
+import { ATLAS_BADGES } from '../data/atlas.js?v=2.0.0';
+import { formatSavedAt } from '../core/progress.js?v=2.0.0';
 
 /**
  * 页面 UI：开始页、HUD、气泡、散页卡、答题、图鉴、设置、Toast。
@@ -48,6 +48,7 @@ export class UI {
       confirmOk: byId('confirmOk'),
 
       joystick: byId('joystick'),
+      stage: byId('stage'),
       toast: byId('toast'),
 
       sheetLayer: byId('sheetLayer'),
@@ -210,12 +211,13 @@ export class UI {
   }
 
   hideStart() {
-    const { startScreen, joystick } = this.el;
+    const { startScreen, stage } = this.el;
     startScreen.classList.add('is-leaving');
     startScreen.setAttribute('aria-hidden', 'true');
     window.setTimeout(() => {
       startScreen.hidden = true;
-      joystick.focus({ preventScroll: true });
+      // 摇杆改成按下才出现，焦点交回地图，键盘方向键依旧可用。
+      stage.focus({ preventScroll: true });
     }, 560);
   }
 
@@ -662,10 +664,10 @@ export class UI {
 
   locationLabel(player) {
     if (!player || !Number.isFinite(player.y)) return '位置未知';
-    if (player.y >= 2150) return '永定门附近';
-    if (player.y >= 2025) return player.x >= 580 ? '天坛附近' : '永定门附近';
-    if (player.y >= 1800) return '正阳门附近';
-    if (player.y >= 900) return '故宫附近';
+    if (player.y >= 1834.7) return '永定门附近';
+    if (player.y >= 1728) return player.x >= 580 ? '天坛附近' : '永定门附近';
+    if (player.y >= 1536) return '正阳门附近';
+    if (player.y >= 768) return '故宫附近';
     return '中轴途中';
   }
 
@@ -768,7 +770,7 @@ export class UI {
     if (target instanceof HTMLElement && document.contains(target)) {
       target.focus({ preventScroll: true });
     } else {
-      this.el.joystick.focus({ preventScroll: true });
+      this.el.stage.focus({ preventScroll: true });
     }
   }
 

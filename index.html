@@ -22,7 +22,7 @@
 
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 
-  <link rel="stylesheet" href="./css/style.css?v=1.7.0">
+  <link rel="stylesheet" href="./css/style.css?v=2.0.0">
 
 </head>
 
@@ -30,7 +30,7 @@
 
   <main id="app" class="app">
 
-    <section id="stage" class="stage" aria-label="北京中轴线漫游地图">
+    <section id="stage" class="stage" tabindex="-1" aria-label="北京中轴线漫游地图">
 
       <canvas id="gameCanvas" class="game-canvas" aria-label="可拖动漫游的地图"></canvas>
 
@@ -126,27 +126,13 @@
 
 
 
-      <div class="bottom-ui">
+      <div id="joystickLayer" class="joystick-layer" aria-hidden="true">
 
-        <div class="joystick-wrap">
+        <div id="joystick" class="joystick joystick--floating" role="presentation">
 
-          <div id="joystick" class="joystick" role="button" tabindex="0" aria-label="拖动摇杆，控制人物四方位行走">
+          <span class="joy-cross" aria-hidden="true"></span>
 
-            <span class="joy-arrow joy-up" aria-hidden="true">↑</span>
-
-            <span class="joy-arrow joy-right" aria-hidden="true">→</span>
-
-            <span class="joy-arrow joy-down" aria-hidden="true">↓</span>
-
-            <span class="joy-arrow joy-left" aria-hidden="true">←</span>
-
-            <span class="joy-cross" aria-hidden="true"></span>
-
-            <div id="stickKnob" class="stick-knob" aria-hidden="true"></div>
-
-          </div>
-
-          <span class="joystick-label">拖动行走</span>
+          <div id="stickKnob" class="stick-knob" aria-hidden="true"></div>
 
         </div>
 
@@ -222,7 +208,7 @@
 
           </button>
 
-          <p id="startHelp" class="start-help">拖动摇杆走到永定门前 · 轻触气泡</p>
+          <p id="startHelp" class="start-help">按住画面任意处拖动行走 · 轻触建筑或气泡了解</p>
 
         </div>
 
@@ -494,7 +480,7 @@
 
 
 
-  <script type="module" src="./js/main.js?v=1.7.0"></script>
+  <script type="module" src="./js/main.js?v=2.0.0"></script>
 
   <div id="gameLayer" class="game-layer" hidden>
 

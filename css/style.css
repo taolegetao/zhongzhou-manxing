@@ -408,27 +408,39 @@ button:disabled {
   animation: found-pulse 2s ease-in-out infinite;
 }
 
-/* ---------- bottom controls ---------- */
-.bottom-ui {
+/* ---------- 浮动摇杆 ---------- */
+.joystick-layer {
   position: absolute;
-  right: 16px;
-  bottom: calc(16px + var(--safe-bottom));
-  left: 16px;
-  z-index: 12;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 18px;
+  inset: 0;
+  z-index: 14;
+  overflow: hidden;
   pointer-events: none;
 }
 
-.joystick-wrap {
-  display: flex;
-  flex: 0 0 auto;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  pointer-events: auto;
+/* 权重高于 .joystick 基础样式，避免被后面的 position:relative / 114px 覆盖 */
+.joystick.joystick--floating {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 118px;
+  height: 118px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -50%) scale(0.78);
+  transition:
+    opacity 0.16s ease,
+    transform 0.18s cubic-bezier(0.22, 0.7, 0.3, 1),
+    visibility 0s linear 0.18s;
+  will-change: transform, opacity;
+}
+
+.joystick.joystick--floating.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1);
+  transition:
+    opacity 0.1s ease,
+    transform 0.12s cubic-bezier(0.22, 0.7, 0.3, 1);
 }
 
 .joystick {
@@ -458,23 +470,6 @@ button:disabled {
   border-radius: 50%;
   content: "";
 }
-
-.joystick.is-active {
-  cursor: grabbing;
-}
-
-.joy-arrow {
-  position: absolute;
-  color: rgba(54, 72, 65, 0.34);
-  font-family: var(--sans);
-  font-size: 9px;
-  line-height: 1;
-}
-
-.joy-up { top: 10px; left: 50%; transform: translateX(-50%); }
-.joy-right { top: 50%; right: 11px; transform: translateY(-50%); }
-.joy-down { bottom: 9px; left: 50%; transform: translateX(-50%); }
-.joy-left { top: 50%; left: 11px; transform: translateY(-50%); }
 
 .joy-cross {
   position: absolute;
@@ -516,20 +511,11 @@ button:disabled {
   transform: translate(-50%, -50%);
 }
 
-.joystick.is-active .stick-knob {
+.joystick.joystick--floating.is-visible .stick-knob {
   box-shadow:
     0 7px 16px rgba(15, 27, 23, 0.4),
     0 0 0 4px rgba(194, 149, 83, 0.12),
     inset 0 1px 0 rgba(255, 255, 255, 0.24);
-}
-
-.joystick-label {
-  color: #31433d;
-  font-size: 8px;
-  font-weight: 600;
-  letter-spacing: 0.25em;
-  text-indent: 0.25em;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.66);
 }
 
 .bottom-right {

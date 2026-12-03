@@ -1,22 +1,26 @@
-import { HIT_SLOP, PLAYER, VIEW, WORLD } from './config.js?v=1.7.0';
+import { HIT_SLOP, PLAYER, VIEW, WORLD } from './config.js?v=2.0.0';
 
-import { POIS } from './data/pois.js?v=1.7.0';
+import { POIS } from './data/pois.js?v=2.0.0';
 
-import { ATLAS_BADGES } from './data/atlas.js?v=1.7.0';
+import { COLLIDERS } from './data/colliders.js?v=2.0.0';
 
-import { AssetStore } from './core/assets.js?v=1.7.0';
+import { CollisionWorld } from './core/collision.js?v=2.0.0';
 
-import { Camera, clamp } from './core/camera.js?v=1.7.0';
+import { ATLAS_BADGES } from './data/atlas.js?v=2.0.0';
 
-import { InputController } from './core/input.js?v=1.7.0';
+import { AssetStore } from './core/assets.js?v=2.0.0';
 
-import { Player } from './core/player.js?v=1.7.0';
+import { Camera, clamp } from './core/camera.js?v=2.0.0';
 
-import { formatSavedAt, loadProgress, loadSlots, saveProgress, saveSlot } from './core/progress.js?v=1.7.0';
+import { InputController } from './core/input.js?v=2.0.0';
 
-import { SceneRenderer } from './render/scene.js?v=1.7.0';
+import { Player } from './core/player.js?v=2.0.0';
 
-import { UI } from './ui/ui.js?v=1.7.0';
+import { formatSavedAt, loadProgress, loadSlots, saveProgress, saveSlot } from './core/progress.js?v=2.0.0';
+
+import { SceneRenderer } from './render/scene.js?v=2.0.0';
+
+import { UI } from './ui/ui.js?v=2.0.0';
 
 
 
@@ -66,6 +70,8 @@ const elements = {
 
   knob: document.getElementById('stickKnob'),
 
+  joystickLayer: document.getElementById('joystickLayer'),
+
 };
 
 
@@ -112,6 +118,10 @@ const ui = new UI({
 
 const input = new InputController({
 
+  surface: elements.canvas,
+
+  layer: elements.joystickLayer,
+
   joystick: elements.joystick,
 
   knob: elements.knob,
@@ -125,6 +135,10 @@ let player;
 let camera;
 
 let scene;
+
+const world = new CollisionWorld(COLLIDERS);
+
+const DEBUG_COLLIDERS = new URLSearchParams(window.location.search).get('debug') === 'colliders';
 
 let lastTime = performance.now();
 
@@ -160,9 +174,7 @@ async function boot() {
 
     if (saved?.player) {
 
-      player.x = clamp(saved.player.x, PLAYER.bounds.minX, PLAYER.bounds.maxX);
-
-      player.y = clamp(saved.player.y, PLAYER.bounds.minY, PLAYER.bounds.maxY);
+      placePlayer(saved.player.x, saved.player.y);
 
     }
 
@@ -266,6 +278,8 @@ function tick(now) {
 
       showHints: false,
 
+      debugWorld: DEBUG_COLLIDERS ? world : null,
+
     });
 
   }
@@ -282,7 +296,7 @@ function update(dt) {
 
   const vector = state.started && !state.modal ? input.getVector() : { x: 0, y: 0 };
 
-  player.update(dt, vector);
+  player.update(dt, vector, world);
 
   camera.follow(player.x, player.y + VIEW.lookAheadY, dt, VIEW.followLerp);
 
@@ -305,6 +319,23 @@ function update(dt) {
     ui.hideBubble();
 
   }
+
+}
+
+
+
+/** 把人物放到合法位置：先夹到世界边界，再推出任何墙体（旧存档可能正好卡在新加的墙里）。 */
+function placePlayer(x, y) {
+
+  const cx = clamp(x, PLAYER.bounds.minX, PLAYER.bounds.maxX);
+
+  const cy = clamp(y, PLAYER.bounds.minY, PLAYER.bounds.maxY);
+
+  const safe = world.pushOut(cx, cy, player.radius);
+
+  player.x = safe.x;
+
+  player.y = safe.y;
 
 }
 
@@ -676,9 +707,7 @@ function applySnapshot(snapshot) {
 
   if (snapshot.player && player) {
 
-    player.x = clamp(snapshot.player.x, PLAYER.bounds.minX, PLAYER.bounds.maxX);
-
-    player.y = clamp(snapshot.player.y, PLAYER.bounds.minY, PLAYER.bounds.maxY);
+    placePlayer(snapshot.player.x, snapshot.player.y);
 
     camera.snapTo(player.x, player.y + VIEW.lookAheadY);
 
@@ -852,7 +881,8 @@ function bindTapControls() {
 
 
 
-    if (moved || elapsed > 700) return;
+    // 拖动摇杆走路时不要顺手打开点位卡片，两者共用同一次按下。
+    if (moved || elapsed > 700 || input.wasDragged()) return;
 
 
 
@@ -1002,11 +1032,15 @@ function exposeDebugApi() {
 
     },
 
+    isBlocked(x, y) {
+
+      return world.isBlocked(x, y, player.radius);
+
+    },
+
     teleport(x, y) {
 
-      player.x = clamp(x, PLAYER.bounds.minX, PLAYER.bounds.maxX);
-
-      player.y = clamp(y, PLAYER.bounds.minY, PLAYER.bounds.maxY);
+      placePlayer(x, y);
 
       camera.snapTo(player.x, player.y + VIEW.lookAheadY);
 

@@ -16,3 +16,7 @@ npm-debug.log*
 # Temporary captures
 shots/
 qa-tools/
+
+# Local test harnesses / 临时裁图
+_test/
+_crop/

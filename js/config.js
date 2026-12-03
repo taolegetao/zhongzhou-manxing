@@ -3,7 +3,7 @@
  */
 export const WORLD = {
   width: 1024,
-  height: 1800,
+  height: 1536,
 };
 
 export const VIEW = {
@@ -12,7 +12,7 @@ export const VIEW = {
   minScale: 0.82,
   maxScale: 1.8,
   /** 镜头略微看向人物前方（北方），让屏幕上方留出探索空间。 */
-  lookAheadY: -60,
+  lookAheadY: -51,
   /** 镜头跟随速度，越大越"跟手"。 */
   followLerp: 8.5,
   /** 人物距离建筑多近时，出现气泡提示。 */
@@ -20,14 +20,16 @@ export const VIEW = {
 };
 
 export const PLAYER = {
-  /** 永定门前。 */
-  start: { x: 512, y: 1500 },
+  /** 永定门外（南侧），城门整栋实心，起点放在墙外。 */
+  start: { x: 512, y: 1492 },
   speed: 132,
+  /** 碰撞半径（世界像素）。人物绘制高 52，脚部占地约 26 宽。 */
+  radius: 13,
   bounds: {
     minX: 140,
     maxX: 890,
-    minY: 24,
-    maxY: 1762,
+    minY: 20,
+    maxY: 1504,
   },
   sprite: {
     src: './assets/character/hero.png',
@@ -52,8 +54,8 @@ export const PLAYER = {
 
 export const AXIS = {
   /** 进度条南、北两端对应的世界坐标，用来计算"中轴进度"。 */
-  southY: 1500,
-  northY: 120,
+  southY: 1280,
+  northY: 102,
 };
 
 /** 地图中的可点击建筑。新增建筑时，往 data/pois.js 里追加一项即可。 */

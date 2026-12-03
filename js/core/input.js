@@ -1,19 +1,41 @@
 /**
- * 触屏摇杆 + 键盘输入。
- * 游戏只消费 getVector()，以后接手柄或点击寻路时，不必改人物逻辑。
+ * 浮动摇杆 + 键盘输入。
+ *
+ * 摇杆不再是屏幕角落里的固定控件：按住画面任意处，摇杆就在指尖生成；
+ * 手指拖动决定方向；松手（或取消）摇杆立刻淡出消失。
+ * 游戏依然只消费 getVector()，以后接手柄或点击寻路，不必改人物逻辑。
  */
+
+/** 摇杆圆柱半径换算：手指离原点多远算推满。 */
+const KNOB_RATIO = 0.34;
+/** 归一化死区，避免手指轻微抖动就触发走路。 */
+const DEAD_ZONE = 0.12;
+/** 位移小于这个像素数，仍视为“轻触”，交给点击判定。 */
+const TAP_SLOP = 10;
+
 export class InputController {
   /**
-   * @param {{ joystick: HTMLElement, knob: HTMLElement }} elements
+   * @param {{
+   *   surface: HTMLElement,   // 接收按下的区域（地图画布）
+   *   layer: HTMLElement,     // 摇杆所在的容器，负责把 client 坐标换算成自身坐标
+   *   joystick: HTMLElement,
+   *   knob: HTMLElement,
+   * }} elements
    */
-  constructor({ joystick, knob }) {
+  constructor({ surface, layer, joystick, knob }) {
+    this.surface = surface;
+    this.layer = layer;
     this.joystick = joystick;
     this.knob = knob;
+
     this.enabled = false;
-    this.joystickPointerId = null;
-    this.joystickVector = { x: 0, y: 0 };
+    this.pointerId = null;
+    this.originX = 0;
+    this.originY = 0;
+    this.dragDistance = 0;
+    this.maxOffset = 40;
+    this.vector = { x: 0, y: 0 };
     this.keys = new Set();
-    this.maxKnobOffset = 32;
 
     this.onPointerDown = this.onPointerDown.bind(this);
     this.onPointerMove = this.onPointerMove.bind(this);
@@ -22,10 +44,10 @@ export class InputController {
     this.onKeyUp = this.onKeyUp.bind(this);
     this.onBlur = this.onBlur.bind(this);
 
-    joystick.addEventListener('pointerdown', this.onPointerDown);
-    joystick.addEventListener('pointermove', this.onPointerMove);
-    joystick.addEventListener('pointerup', this.onPointerUp);
-    joystick.addEventListener('pointercancel', this.onPointerUp);
+    surface.addEventListener('pointerdown', this.onPointerDown);
+    surface.addEventListener('pointermove', this.onPointerMove);
+    surface.addEventListener('pointerup', this.onPointerUp);
+    surface.addEventListener('pointercancel', this.onPointerUp);
     window.addEventListener('keydown', this.onKeyDown, { passive: false });
     window.addEventListener('keyup', this.onKeyUp);
     window.addEventListener('blur', this.onBlur);
@@ -39,12 +61,17 @@ export class InputController {
   }
 
   reset() {
-    this.joystickPointerId = null;
-    this.joystickVector.x = 0;
-    this.joystickVector.y = 0;
+    this.pointerId = null;
+    this.dragDistance = 0;
+    this.vector.x = 0;
+    this.vector.y = 0;
     this.keys.clear();
-    this.joystick.classList.remove('is-active');
-    this.knob.style.transform = 'translate(-50%, -50%)';
+    this.hide();
+  }
+
+  /** 松手时用来区分“轻触打开点位”和“拖动走路”。 */
+  wasDragged() {
+    return this.dragDistance > TAP_SLOP;
   }
 
   /**
@@ -56,8 +83,8 @@ export class InputController {
       return { x: 0, y: 0 };
     }
 
-    let x = this.joystickVector.x;
-    let y = this.joystickVector.y;
+    let x = this.vector.x;
+    let y = this.vector.y;
 
     if (this.keys.has('up')) y -= 1;
     if (this.keys.has('down')) y += 1;
@@ -74,42 +101,77 @@ export class InputController {
   }
 
   onPointerDown(event) {
-    if (!this.enabled || this.joystickPointerId !== null) return;
+    if (!this.enabled || this.pointerId !== null) return;
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    // 只认地图画布本身；HUD、气泡、弹层都是独立元素，不该生成摇杆。
+    if (event.target !== this.surface) return;
 
     event.preventDefault();
-    this.joystickPointerId = event.pointerId;
-    this.joystick.setPointerCapture?.(event.pointerId);
-    this.joystick.classList.add('is-active');
-    this.updateJoystick(event);
+    this.pointerId = event.pointerId;
+    this.dragDistance = 0;
+    this.originX = event.clientX;
+    this.originY = event.clientY;
+    this.vector.x = 0;
+    this.vector.y = 0;
+
+    try {
+      this.surface.setPointerCapture?.(event.pointerId);
+    } catch {
+      /* 某些浏览器在 pointerId 已失效时会抛错，忽略即可。 */
+    }
+
+    this.show(event.clientX, event.clientY);
   }
 
   onPointerMove(event) {
-    if (!this.enabled || event.pointerId !== this.joystickPointerId) return;
+    if (event.pointerId !== this.pointerId) return;
     event.preventDefault();
-    this.updateJoystick(event);
+    this.dragDistance = Math.max(
+      this.dragDistance,
+      Math.hypot(event.clientX - this.originX, event.clientY - this.originY),
+    );
+    this.track(event.clientX, event.clientY);
   }
 
   onPointerUp(event) {
-    if (event.pointerId !== this.joystickPointerId) return;
-    this.joystickPointerId = null;
-    this.joystickVector.x = 0;
-    this.joystickVector.y = 0;
-    this.joystick.classList.remove('is-active');
-    this.knob.style.transform = 'translate(-50%, -50%)';
+    if (event.pointerId !== this.pointerId) return;
+    this.pointerId = null;
 
-    if (this.joystick.hasPointerCapture?.(event.pointerId)) {
-      this.joystick.releasePointerCapture(event.pointerId);
+    if (this.surface.hasPointerCapture?.(event.pointerId)) {
+      try {
+        this.surface.releasePointerCapture(event.pointerId);
+      } catch {
+        /* 同上，忽略。 */
+      }
     }
+
+    this.vector.x = 0;
+    this.vector.y = 0;
+    this.hide();
   }
 
-  updateJoystick(event) {
-    const rect = this.joystick.getBoundingClientRect();
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
-    this.maxKnobOffset = rect.width * 0.28;
+  /** 把摇杆摆到按下点，原点就是指尖位置。 */
+  show(clientX, clientY) {
+    const rect = this.layer.getBoundingClientRect();
+    this.joystick.style.left = `${clientX - rect.left}px`;
+    this.joystick.style.top = `${clientY - rect.top}px`;
 
-    let dx = (event.clientX - centerX) / this.maxKnobOffset;
-    let dy = (event.clientY - centerY) / this.maxKnobOffset;
+    // 控件尺寸在窄屏媒体查询里会变小，这里按实际渲染宽度算推满距离。
+    const size = this.joystick.offsetWidth || 118;
+    this.maxOffset = Math.max(24, size * KNOB_RATIO);
+
+    this.knob.style.transform = 'translate(-50%, -50%)';
+    this.joystick.classList.add('is-visible');
+  }
+
+  hide() {
+    this.joystick.classList.remove('is-visible');
+    this.knob.style.transform = 'translate(-50%, -50%)';
+  }
+
+  track(clientX, clientY) {
+    let dx = (clientX - this.originX) / this.maxOffset;
+    let dy = (clientY - this.originY) / this.maxOffset;
     const magnitude = Math.hypot(dx, dy);
 
     if (magnitude > 1) {
@@ -117,17 +179,21 @@ export class InputController {
       dy /= magnitude;
     }
 
-    // 小死区，避免手指轻微抖动就触发走路。
-    if (Math.hypot(dx, dy) < 0.1) {
+    if (Math.hypot(dx, dy) < DEAD_ZONE) {
       dx = 0;
       dy = 0;
     }
 
-    this.joystickVector.x = dx;
-    this.joystickVector.y = dy;
+    this.vector.x = dx;
+    this.vector.y = dy;
 
-    const offsetX = dx * this.maxKnobOffset;
-    const offsetY = dy * this.maxKnobOffset;
+    if (dx === 0 && dy === 0) {
+      this.knob.style.transform = 'translate(-50%, -50%)';
+      return;
+    }
+
+    const offsetX = dx * this.maxOffset;
+    const offsetY = dy * this.maxOffset;
     this.knob.style.transform =
       `translate(calc(-50% + ${offsetX.toFixed(2)}px), calc(-50% + ${offsetY.toFixed(2)}px))`;
   }

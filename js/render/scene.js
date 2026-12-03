@@ -42,9 +42,10 @@ export class SceneRenderer {
    *   nearestPoi: object|null,
    *   time: number,
    *   showHints: boolean,
+   *   debugWorld: import('../core/collision.js').CollisionWorld | null,
    * }} frame
    */
-  render({ camera, player, nearPois, nearestPoi, time, showHints }) {
+  render({ camera, player, nearPois, nearestPoi, time, showHints, debugWorld = null }) {
     const ctx = this.ctx;
     const { width, height, dpr } = this;
 
@@ -61,6 +62,11 @@ export class SceneRenderer {
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(this.mapImage, 0, 0);
+
+    // 调试：把建筑碰撞体画在地图上（?debug=colliders）。
+    if (debugWorld) {
+      debugWorld.debugDraw(ctx, camera);
+    }
 
     for (const poi of nearPois) {
       this.drawGroundAura(poi, camera, time);

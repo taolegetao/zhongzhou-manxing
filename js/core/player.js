@@ -1,4 +1,4 @@
-import { PLAYER } from '../config.js?v=1.7.0';
+import { PLAYER } from '../config.js?v=2.0.0';
 
 /**
  * 人物移动与四方向动画状态。
@@ -14,6 +14,7 @@ export class Player {
   reset() {
     this.x = this.config.start.x;
     this.y = this.config.start.y;
+    this.radius = this.config.radius ?? 13;
     this.facing = 'down';
     this.moving = false;
     this.animationClock = 0;
@@ -23,8 +24,9 @@ export class Player {
   /**
    * @param {number} dt 秒
    * @param {{ x: number, y: number }} input 已归一化/限幅的方向向量
+   * @param {{ resolve: Function } | null} world 碰撞世界，可为空（无碰撞模式）
    */
-  update(dt, input) {
+  update(dt, input, world = null) {
     const magnitude = Math.min(1, Math.hypot(input.x, input.y));
 
     if (magnitude < 0.08) {
@@ -41,8 +43,18 @@ export class Player {
     this.faceTowards(vx, vy);
 
     const speed = this.config.speed * magnitude;
-    this.x = clamp(this.x + vx * speed * dt, this.config.bounds.minX, this.config.bounds.maxX);
-    this.y = clamp(this.y + vy * speed * dt, this.config.bounds.minY, this.config.bounds.maxY);
+    const nextX = clamp(this.x + vx * speed * dt, this.config.bounds.minX, this.config.bounds.maxX);
+    const nextY = clamp(this.y + vy * speed * dt, this.config.bounds.minY, this.config.bounds.maxY);
+
+    if (world) {
+      // 分轴解算：撞墙时只有被挡的那一轴停下，另一轴继续走 → 贴着墙滑行。
+      const resolved = world.resolve(this.x, this.y, nextX, nextY, this.radius);
+      this.x = resolved.x;
+      this.y = resolved.y;
+    } else {
+      this.x = nextX;
+      this.y = nextY;
+    }
 
     // 走慢时脚步声也慢一些，视觉上更自然。
     this.animationClock += dt * (0.72 + magnitude * 0.28);

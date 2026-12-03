@@ -2677,18 +2677,6 @@ body.game-open { overflow: hidden; }
   overscroll-behavior: contain;
 }
 
-.sheet-hero {
-  display: grid;
-  place-items: center;
-  padding: 2px 0 8px;
-}
-
-.sheet-hero-img {
-  width: min(72%, 300px);
-  height: auto;
-  filter: drop-shadow(0 12px 16px rgba(96, 58, 34, 0.18));
-}
-
 .sheet-title-block {
   margin-bottom: 18px;
   text-align: center;
@@ -2735,7 +2723,8 @@ body.game-open { overflow: hidden; }
 
 .game-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* 只有一个小游戏时自动占满整行 */
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   gap: 12px;
 }
 
@@ -2905,4 +2894,14 @@ body.game-open { overflow: hidden; }
 .poi-sheet--v2 .timeline-v2 .timeline-item {
   padding-left: 0;
   border-left: 0;
+}
+
+/* 主图移除后：顶栏标题让位，只保留大标题（仍作为无障碍名称） */
+.poi-sheet--v2 .sheet-head-title {
+  opacity: 0;
+}
+
+.poi-sheet--v2 .sheet-title-block {
+  margin-top: 2px;
+  margin-bottom: 20px;
 }

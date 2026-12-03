@@ -1,5 +1,5 @@
-import { ATLAS_BADGES } from '../data/atlas.js?v=2.1.0';
-import { formatSavedAt } from '../core/progress.js?v=2.1.0';
+import { ATLAS_BADGES } from '../data/atlas.js?v=2.1.1';
+import { formatSavedAt } from '../core/progress.js?v=2.1.1';
 
 /**
  * 页面 UI：开始页、HUD、气泡、散页卡、答题、图鉴、设置、Toast。
@@ -57,7 +57,6 @@ export class UI {
       sheetDone: byId('sheetDone'),
       sheetDoneLabel: byId('sheetDone').querySelector('span'),
       sheetNo: byId('sheetNo'),
-      sheetHero: byId('sheetHero'),
       sheetBigTitle: byId('sheetBigTitle'),
       introTitle: byId('introTitle'),
       detailTitle: byId('detailTitle'),
@@ -303,15 +302,6 @@ export class UI {
     el.sheetIntro.textContent = poi.lead;
     el.sheetBody.textContent = poi.body;
     if (el.sheetStamp) el.sheetStamp.textContent = poi.seal;
-    // 新版主图用底图抠出的建筑图；没有时退回封面照
-    if (el.sheetHero) {
-      el.sheetHero.src = poi.hero ?? `./assets/ui/heroes/${poi.id}.png`;
-      el.sheetHero.onerror = () => {
-        el.sheetHero.onerror = null;
-        el.sheetHero.src = poi.cover;
-      };
-      el.sheetHero.alt = poi.name;
-    }
     el.sheetBody.scrollTop = 0;
 
     el.sheetTags.replaceChildren();

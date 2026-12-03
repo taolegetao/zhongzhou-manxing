@@ -1,6 +1,6 @@
 <!doctype html>
 
-<html lang="zh-CN">
+<html lang="zh-CN" data-version="2.1.2">
 
 <head>
 
@@ -22,7 +22,7 @@
 
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 
-  <link rel="stylesheet" href="./css/style.css?v=2.1.1">
+  <link rel="stylesheet" href="./css/style.css?v=2.1.2">
 
 </head>
 
@@ -492,7 +492,27 @@
 
 
 
-  <script type="module" src="./js/main.js?v=2.1.1"></script>
+  <script>
+
+    // 版本守卫：GitHub Pages 对 HTML 有 10 分钟缓存（max-age=600），
+    // 旧页面也能靠这段自动换到新版本，免去用户手动强刷。
+    (function () {
+      var current = document.documentElement.dataset.version;
+      fetch('./package.json?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (pkg) {
+          if (pkg && pkg.version && pkg.version !== current) {
+            var url = new URL(location.href);
+            url.searchParams.set('v', pkg.version);
+            location.replace(url.toString());
+          }
+        })
+        .catch(function () {});
+    })();
+
+  </script>
+
+  <script type="module" src="./js/main.js?v=2.1.2"></script>
 
   <div id="gameLayer" class="game-layer" hidden>
 
